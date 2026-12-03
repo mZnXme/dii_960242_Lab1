@@ -46,4 +46,52 @@ public class Shop {
     //                                        Shop: <name> (<count> products)
     //                                        Total stock value: <value> THB
     //     Hint: for <value>, call your own method totalStockValue().
+
+    String name;
+    Product[] items;
+    int count;
+
+    Shop(String name) {
+        this.name = name;
+        items = new Product[5];
+        count = 0;
+    }
+
+    boolean addProduct(Product p) {
+        if (count == items.length) {
+            return false;
+        }
+
+        items[count] = p;
+        count++;
+        return true;
+    }
+
+    double totalStockValue() {
+        double sum = 0;
+        for (int i = 0; i < count; i++) {
+            sum = sum + items[i].totalValue();
+        }
+        return sum;
+    }
+
+    Product findByCode(String code) {
+        for (int i = 0; i < count; i++) {
+            if (items[i].code.equals(code)) {
+                return items[i];
+            }
+        }
+        return null;
+    }
+
+    void printAll() {
+        for (int i = 0; i < count; i++) {
+            items[i].printInfo();
+        }
+    }
+
+    void printSummary() {
+        System.out.println("Shop: " + name + " (" + count + " products)");
+        System.out.println("Total stock value: " + totalStockValue() + " THB");
+    }
 }
